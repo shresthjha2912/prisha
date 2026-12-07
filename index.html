@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countdown</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #000;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.25rem, 3vw, 2rem);
+      width: min(92vw, 46rem);
+      text-align: center;
+    }
+    .value {
+      display: block;
+      font-size: clamp(1.6rem, 10vw, 6rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .unit {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: clamp(0.7rem, 2.7vw, 1rem);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div><span class="value" id="days">00</span><span class="unit">Days</span></div>
+    <div><span class="value" id="hours">00</span><span class="unit">Hours</span></div>
+    <div><span class="value" id="minutes">00</span><span class="unit">Minutes</span></div>
+    <div><span class="value" id="seconds">00</span><span class="unit">Seconds</span></div>
+  </main>
+  <script>
+    // Change this date and time to set a new deadline. +05:30 is IST.
+    const deadline = Date.parse('2026-12-14T00:00:00+05:30');
+    const units = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
+    const fields = Object.entries(units).map(([id, size]) => ({
+      element: document.getElementById(id),
+      size
+    }));
+
+    function updateCountdown() {
+      const secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      let remaining = secondsLeft;
+
+      for (const { element, size } of fields) {
+        element.textContent = String(Math.floor(remaining / size)).padStart(2, '0');
+        remaining %= size;
+      }
+
+      if (secondsLeft > 0) {
+        setTimeout(updateCountdown, 1000 - (Date.now() % 1000));
+      }
+    }
+
+    updateCountdown();
+  </script>
+</body>
+</html>
