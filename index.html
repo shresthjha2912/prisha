@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy 20th Birthday, Pihuu</title><style>body{margin:0;color:#ffdfd3;background:#080611;font:16px system-ui;display:grid;place-items:center;height:100dvh}</style><p aria-live="polite">Opening your surprise…</p><script type="module">const cfg={"page":["a0.bin","a1.bin","a2.bin","a3.bin","a4.bin"],"film":["b0.bin","b1.bin","b2.bin","b3.bin","b4.bin","b5.bin","b6.bin","b7.bin","b8.bin","b9.bin","b10.bin","b11.bin","b12.bin","b13.bin","b14.bin","b15.bin","b16.bin","b17.bin","b18.bin","b19.bin","b20.bin"]}; const msg=document.querySelector("p");async function bytes(path){
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy 20th Birthday, Pihuu</title><style>body{margin:0;color:#ffdfd3;background:#080611;font:16px system-ui;display:grid;place-items:center;height:100dvh}</style><p aria-live="polite">Opening your surprise…</p><script type="module">const cfg={"page":["duet0.bin","duet1.bin","duet2.bin","duet3.bin","duet4.bin"]}; const msg=document.querySelector("p");async function bytes(path){
  const r=await fetch(path,{signal:AbortSignal.timeout(90000)})
  if(!r.ok)throw Error(path)
  return new Uint8Array(await r.arrayBuffer())
@@ -17,11 +17,6 @@ async function openPage(){
  if(!chunks)throw Error()
  const page=await Promise.all(chunks.map(decode))
  const html=await new Response(new Blob(page).stream().pipeThrough(new DecompressionStream('gzip'))).text()
- window.loadFilm=async()=>{
- let i=0,out=[]
- await Promise.all(Array.from({length:4},async()=>{while(i<cfg.film.length){const j=i++;out[j]=await decode(await bytes(cfg.film[j]))}}))
- return URL.createObjectURL(new Blob(out,{type:'video/mp4'}))
- }
  document.open();document.write(html);document.close()
  }catch(e){console.warn(e);files=null;msg.textContent='Still loading… Trying again.';busy=false;setTimeout(openPage,3000)}
 }
